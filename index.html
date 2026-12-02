@@ -466,12 +466,23 @@
     return "";
   }
 
+  /* Lua sends player status as a text tag ("[VEH-DRV]" ...); map it to an icon class + tint */
+  const STATUS_ICONS = {
+    "[DEAD]":    { cls: "ph-fill ph-skull",             color: "239,68,68" },
+    "[VEH-DRV]": { cls: "ph-fill ph-steering-wheel",    color: "56,189,248" },
+    "[VEH]":     { cls: "ph-fill ph-car-profile",       color: "56,189,248" },
+    "[ON-FOOT]": { cls: "ph ph-person-simple-walk",     color: "16,185,129" }
+  };
+
   function rowHTML(el, i) {
     if (!el) return "";
     if (el.type === "divider") return `<div class="divider" data-i="${i}">${esc(el.label)}</div>`;
-    const icon = el.icon && String(el.icon).trim() ? el.icon : defaultIcon(el);
+    const raw = el.icon && String(el.icon).trim() ? String(el.icon).trim() : "";
+    const status = STATUS_ICONS[raw];
+    const icon = status ? status.cls : (raw || defaultIcon(el));
+    const tint = status ? ` style="color:rgb(${status.color})"` : "";
     const cls = "row" + (i === state.index ? " active" : "") + (el.disabled ? " disabled" : "");
-    return `<div class="${cls}" data-i="${i}"><div class="ic"><i class="${esc(icon)}"></i></div>` +
+    return `<div class="${cls}" data-i="${i}"><div class="ic"><i class="${esc(icon)}"${tint}></i></div>` +
            `<span class="lb">${esc(el.label)}</span><span class="rt">${controlHTML(el)}</span></div>`;
   }
 
@@ -549,7 +560,9 @@
         const num = Number(m.value);
         if (/health/i.test(m.key) && !isNaN(num)) bar = `<div class="bar"><div style="width:${Math.max(0, Math.min(100, (num - 100)))}%"></div></div>`;
         if (/armou?r/i.test(m.key) && !isNaN(num)) bar = `<div class="bar"><div style="width:${Math.max(0, Math.min(100, num))}%"></div></div>`;
-        return `<div class="m"><span class="k">${esc(m.key)}</span><span class="v">${esc(m.value)}</span>${bar}</div>`;
+        const tint = /^\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*$/.test(String(m.color || "")) && m.key === "Status"
+          ? ` style="color:rgb(${m.color})"` : "";
+        return `<div class="m"><span class="k">${esc(m.key)}</span><span class="v"${tint}>${esc(m.value)}</span>${bar}</div>`;
       }).join("");
       meta.classList.remove("hidden");
     } else {
@@ -867,9 +880,11 @@
      ===================================================================== */
   if (/[?&]demo/.test(location.search)) {
     document.body.style.background = "linear-gradient(135deg,#2b2b2b,#141414)";
-    const player = (id, name, hp, ar, w, v, dist) => ({
-      type: "checkbox", label: `> ${id} - ${name}`, checked: false,
+    const DEMO_STATUS = { "[ON-FOOT]": "16, 185, 129", "[VEH-DRV]": "56, 189, 248", "[VEH]": "56, 189, 248", "[DEAD]": "239, 68, 68" };
+    const player = (id, name, hp, ar, w, v, dist, status) => ({
+      type: "checkbox", label: `${status} ${id} - ${name}`, icon: status, checked: false,
       metaData: [
+        { key: "Status", value: status, color: DEMO_STATUS[status] },
         { key: "Distance", value: dist }, { key: "Health", value: hp }, { key: "Armour", value: ar },
         { key: "Weapon", value: w }, { key: "Vehicle", value: v }, { key: "Speed", value: "0 km/h" }
       ]
@@ -907,9 +922,10 @@
           { type: "button", label: "Select Everyone" },
           { type: "button", label: "Clear Selection" },
           { type: "divider", label: "Players" },
-          player(12, "Juan", 180, 50, "Pistol", "Adder", "42m"),
-          player(31, "Maria", 140, 0, "Unarmed", "On Foot", "118m"),
-          player(77, "Paolo", 200, 100, "Carbine Rifle", "Kuruma", "260m")
+          player(12, "Juan", 180, 50, "Pistol", "Adder", "42m", "[VEH-DRV]"),
+          player(31, "Maria", 140, 0, "Unarmed", "On Foot", "118m", "[ON-FOOT]"),
+          player(77, "Paolo", 200, 100, "Carbine Rifle", "Kuruma", "260m", "[VEH]"),
+          player(90, "Ben", 0, 0, "Unarmed", "On Foot", "300m", "[DEAD]")
         ]},
         { label: "Troll", tabs: [{ type: "button", label: "Explode Selected" }] }
       ],
