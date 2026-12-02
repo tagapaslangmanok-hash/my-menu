@@ -474,12 +474,20 @@
     "[ON-FOOT]": { cls: "ph ph-person-simple-walk",     color: "16,185,129" }
   };
 
+  /* Only the regular and fill Phosphor stylesheets are loaded: fix "ph-bold ph-x" and bare "ph-x" from the Lua */
+  function normIcon(raw) {
+    const parts = String(raw).trim().split(/\s+/);
+    const name = parts.find((p) => /^ph-(?!bold$|fill$|light$|thin$|duotone$)[a-z0-9-]+$/.test(p));
+    if (!name) return raw;
+    return (parts.includes("ph-fill") ? "ph-fill " : "ph ") + name;
+  }
+
   function rowHTML(el, i) {
     if (!el) return "";
     if (el.type === "divider") return `<div class="divider" data-i="${i}">${esc(el.label)}</div>`;
     const raw = el.icon && String(el.icon).trim() ? String(el.icon).trim() : "";
     const status = STATUS_ICONS[raw];
-    const icon = status ? status.cls : (raw || defaultIcon(el));
+    const icon = status ? status.cls : (raw ? normIcon(raw) : defaultIcon(el));
     const tint = status ? ` style="color:rgb(${status.color})"` : "";
     const cls = "row" + (i === state.index ? " active" : "") + (el.disabled ? " disabled" : "");
     return `<div class="${cls}" data-i="${i}"><div class="ic"><i class="${esc(icon)}"${tint}></i></div>` +
