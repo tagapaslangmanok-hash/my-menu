@@ -393,7 +393,7 @@
   "use strict";
 
   /* Freecam lists — must match Elijah Dui.lua (lines 184-188) */
-  const FC_OPTIONS  = ["Default", "Teleport", "Shoot Weapon", "Shoot Vehicle", "Map Destroyer", "Spawn Object", "Helicopter Attack"];
+  const FC_OPTIONS  = ["View world", "Default", "Teleport", "Shoot Weapon", "Shoot Vehicle", "Map Destroyer", "Spawn Object", "Helicopter Attack"];
   const FC_WEAPONS  = ["WEAPON_APPISTOL", "WEAPON_PISTOL", "WEAPON_SMG", "WEAPON_ASSAULTRIFLE", "WEAPON_RPG", "WEAPON_PERMKILL", "WEAPON_AIRSTRIKE_ROCKET"];
   const FC_VEHICLES = ["Adder", "Zentorno", "Comet", "Banshee", "Trash", "Dump"];
   const FC_MAPS     = ["City", "Docks", "Playa Vista", "Mountain", "Pink Cage", "Vespucci", "Mega Mall", "Platform", "Big Ring", "Tube", "Dessert", "Goal", "Big Statue 2", "House"];
@@ -839,7 +839,8 @@
 
       case "displayFreecam":
         if (d.visible) {
-          state.fc.option = 0;
+          const n0 = FC_OPTIONS.length;
+          state.fc.option = (typeof d.optionIndex === "number") ? (((d.optionIndex - 1) % n0 + n0) % n0) : 0;
           if (d.weaponIndex) state.fc.weapon = d.weaponIndex;
           if (d.vehicleIndex) state.fc.vehicle = d.vehicleIndex;
           if (d.mapIndex) state.fc.map = d.mapIndex;
@@ -853,7 +854,11 @@
 
       case "scroll": {
         const n = FC_OPTIONS.length;
-        state.fc.option = d.direction === "up" ? (state.fc.option - 1 + n) % n : (state.fc.option + 1) % n;
+        if (typeof d.index === "number") {
+          state.fc.option = ((d.index % n) + n) % n;
+        } else {
+          state.fc.option = d.direction === "up" ? (state.fc.option - 1 + n) % n : (state.fc.option + 1) % n;
+        }
         renderFreecam();
         break;
       }
