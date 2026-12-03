@@ -425,7 +425,9 @@
   "use strict";
 
   /* Freecam lists — must match Elijah Dui.lua (lines 184-188) */
-  const FC_OPTIONS  = ["View world", "Default", "Teleport", "Map Destroyer", "Spawn Object"];
+  const FC_OPTIONS  = ["View world", "Default", "Teleport", "Shoot Weapon", "Shoot Vehicle", "Map Destroyer", "Spawn Object", "Helicopter Attack"];
+  const FC_WEAPONS  = ["WEAPON_APPISTOL", "WEAPON_PISTOL", "WEAPON_SMG", "WEAPON_ASSAULTRIFLE", "WEAPON_RPG", "WEAPON_PERMKILL", "WEAPON_AIRSTRIKE_ROCKET"];
+  const FC_VEHICLES = ["Adder", "Zentorno", "Comet", "Banshee", "Trash", "Dump"];
   const FC_MAPS     = ["City", "Docks", "Playa Vista", "Mountain", "Pink Cage", "Vespucci", "Mega Mall", "Platform", "Big Ring", "Tube", "Dessert", "Goal", "Big Statue 2", "House"];
   const FC_OBJECTS  = ["Big Tires", "Dome", "Black Surface", "Spinning Object", "Arena Fire", "Landmine", "Big Wheels", "Cnt Arena", "Arena Skull", "Arena Bomb", "Waste Rims"];
 
@@ -807,6 +809,8 @@
     ).join("");
     const cur = FC_OPTIONS[fc.option];
     let sub = "";
+    if (cur === "Shoot Weapon")  sub = `<i class="ph ph-crosshair"></i>Weapon <b>${esc(FC_WEAPONS[fc.weapon - 1] || fc.weapon)}</b>`;
+    if (cur === "Shoot Vehicle") sub = `<i class="ph ph-car"></i>Vehicle <b>${esc(FC_VEHICLES[fc.vehicle - 1] || fc.vehicle)}</b>`;
     if (cur === "Map Destroyer") sub = `<i class="ph ph-map-trifold"></i>Map <b>${esc(FC_MAPS[fc.map - 1] || fc.map)}</b>`;
     if (cur === "Spawn Object")  sub = `<i class="ph ph-cube"></i>Object <b>${esc(FC_OBJECTS[fc.object - 1] || fc.object)}</b>`;
     $("fc-sub").innerHTML = sub;
@@ -868,6 +872,8 @@
         if (d.visible) {
           const n0 = FC_OPTIONS.length;
           state.fc.option = (typeof d.optionIndex === "number") ? (((d.optionIndex - 1) % n0 + n0) % n0) : 0;
+          if (d.weaponIndex) state.fc.weapon = d.weaponIndex;
+          if (d.vehicleIndex) state.fc.vehicle = d.vehicleIndex;
           if (d.mapIndex) state.fc.map = d.mapIndex;
           if (d.objectIndex) state.fc.object = d.objectIndex;
           renderFreecam();
@@ -887,8 +893,10 @@
         renderFreecam();
         break;
       }
-      case "updateMap":    state.fc.map    = d.index; renderFreecam(); break;
-      case "updateObject": state.fc.object = d.index; renderFreecam(); break;
+      case "updateWeapon":  state.fc.weapon  = d.index; renderFreecam(); break;
+      case "updateVehicle": state.fc.vehicle = d.index; renderFreecam(); break;
+      case "updateMap":     state.fc.map     = d.index; renderFreecam(); break;
+      case "updateObject":  state.fc.object  = d.index; renderFreecam(); break;
 
       case "updateFOV": {
         const fov = $("fov");
