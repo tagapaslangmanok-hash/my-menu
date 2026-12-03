@@ -308,16 +308,15 @@
   .xh::before, .xh::after { content: ""; position: absolute; background: var(--accent-2); box-shadow: 0 0 6px var(--glow), 0 0 0 1px rgba(0,0,0,.6); }
   .xh::before { left: 10px; top: 0; width: 2px; height: 22px; }
   .xh::after  { top: 10px; left: 0; height: 2px; width: 22px; }
-  #freecam { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); min-width: 440px; padding: 14px 18px; background: var(--bg); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: 0 16px 44px rgba(0,0,0,.55); text-align: center; overflow: hidden; }
-  #freecam::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-2), var(--accent), transparent); box-shadow: 0 0 12px var(--glow); }
-  .fc-t { font-size: 9px; font-weight: 800; letter-spacing: 3px; color: var(--accent-2); text-transform: uppercase; }
-  .fc-o { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 10px; }
-  .fc-o span { font-size: 12px; color: var(--text-4); white-space: nowrap; }
-  .fc-o span.c { font-size: 14px; font-weight: 800; color: #090716; background: linear-gradient(90deg, var(--accent), var(--accent-2)); padding: 6px 14px; border-radius: 9px; box-shadow: 0 0 18px var(--glow); }
-  .fc-s { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); }
-  .fc-s b { color: var(--accent-br); }
-  .fc-s i { color: var(--accent-2); }
-  .fc-k { display: flex; justify-content: center; gap: 14px; margin-top: 12px; font-size: 10px; color: var(--text-3); }
+  #freecam { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 30px); text-align: center; pointer-events: none; }
+  .fc-count { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,.65); text-shadow: 0 2px 4px rgba(0,0,0,.9); margin-bottom: 8px; }
+  .fc-list { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .fc-list .opt { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: rgba(255,255,255,.5); text-shadow: 0 2px 5px rgba(0,0,0,.9), 0 1px 0 rgba(0,0,0,.8); }
+  .fc-list .opt.c { font-size: 17px; color: #3cff6e; text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 14px rgba(60,255,110,.55); }
+  .fc-s { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,.9); }
+  .fc-s b { color: #3cff6e; }
+  .fc-s i { color: #3cff6e; }
+  .fc-k { display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 10px; color: rgba(255,255,255,.55); text-shadow: 0 2px 4px rgba(0,0,0,.9); }
   .fc-k span { display: flex; align-items: center; gap: 5px; }
 
   #fov { position: absolute; left: 50%; top: 50%; border: 1px solid rgba(124,92,255,.8); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.4), inset 0 0 0 1px rgba(0,0,0,.4), 0 0 22px rgba(124,92,255,.18); transform: translate(-50%, -50%); transition: width .15s, height .15s; }
@@ -408,8 +407,8 @@
 <div id="freecam-wrap" class="hidden">
   <div class="xh"></div>
   <div id="freecam">
-    <div class="fc-t">Freecam</div>
-    <div class="fc-o" id="fc-opts"></div>
+    <div class="fc-count" id="fc-count"></div>
+    <div class="fc-list" id="fc-opts"></div>
     <div class="fc-s" id="fc-sub"></div>
     <div class="fc-k">
       <span><span class="kc">SCROLL</span> Mode</span>
@@ -805,9 +804,11 @@
   /* ===================== FREECAM ===================== */
   function renderFreecam() {
     const fc = state.fc, n = FC_OPTIONS.length;
-    const at = (k) => FC_OPTIONS[((fc.option + k) % n + n) % n];
-    $("fc-opts").innerHTML = `<span>${esc(at(-1))}</span><span class="c">${esc(at(0))}</span><span>${esc(at(1))}</span>`;
-    const cur = at(0);
+    $("fc-count").textContent = (fc.option + 1) + "/" + n;
+    $("fc-opts").innerHTML = FC_OPTIONS.map((opt, i) =>
+      i === fc.option ? `<div class="opt c">[ ${esc(opt)} ]</div>` : `<div class="opt">${esc(opt)}</div>`
+    ).join("");
+    const cur = FC_OPTIONS[fc.option];
     let sub = "";
     if (cur === "Shoot Weapon")  sub = `<i class="ph ph-crosshair"></i>Weapon <b>${esc(FC_WEAPONS[fc.weapon - 1] || fc.weapon)}</b>`;
     if (cur === "Shoot Vehicle") sub = `<i class="ph ph-car"></i>Vehicle <b>${esc(FC_VEHICLES[fc.vehicle - 1] || fc.vehicle)}</b>`;
