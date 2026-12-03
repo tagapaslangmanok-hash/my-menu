@@ -92,7 +92,7 @@
   /* ---------- banner (main menu only; engine adds #menu.sub inside submenus) ---------- */
   .banner { position: relative; width: 100%; height: 128px; flex: 0 0 auto; background: var(--bg-solid); overflow: hidden; }
   #menu.sub .banner { display: none; }
-  .banner img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.05); }
+  .banner img { width: 100%; height: 100%; object-fit: contain; object-position: right center; display: block; filter: saturate(1.05); }
   .banner::after {
     content: ""; position: absolute; inset: 0;
     background:
