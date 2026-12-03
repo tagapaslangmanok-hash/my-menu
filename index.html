@@ -308,7 +308,7 @@
   .xh::before, .xh::after { content: ""; position: absolute; background: var(--accent-2); box-shadow: 0 0 6px var(--glow), 0 0 0 1px rgba(0,0,0,.6); }
   .xh::before { left: 10px; top: 0; width: 2px; height: 22px; }
   .xh::after  { top: 10px; left: 0; height: 2px; width: 22px; }
-  #freecam { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 30px); text-align: center; pointer-events: none; }
+  #freecam { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 90px); text-align: center; pointer-events: none; }
   .fc-count { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,.65); text-shadow: 0 2px 4px rgba(0,0,0,.9); margin-bottom: 8px; }
   .fc-list { display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .fc-list .opt { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: rgba(255,255,255,.5); text-shadow: 0 2px 5px rgba(0,0,0,.9), 0 1px 0 rgba(0,0,0,.8); }
@@ -805,8 +805,9 @@
   function renderFreecam() {
     const fc = state.fc, n = FC_OPTIONS.length;
     $("fc-count").textContent = (fc.option + 1) + "/" + n;
-    $("fc-opts").innerHTML = FC_OPTIONS.map((opt, i) =>
-      i === fc.option ? `<div class="opt c">[ ${esc(opt)} ]</div>` : `<div class="opt">${esc(opt)}</div>`
+    const rotated = Array.from({ length: n }, (_, i) => FC_OPTIONS[(fc.option + i) % n]);
+    $("fc-opts").innerHTML = rotated.map((opt, i) =>
+      i === 0 ? `<div class="opt c">[ ${esc(opt)} ]</div>` : `<div class="opt">${esc(opt)}</div>`
     ).join("");
     const cur = FC_OPTIONS[fc.option];
     let sub = "";
