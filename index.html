@@ -685,20 +685,7 @@
     pending.rows = pending.animate = pending.hover = false;
   }
 
-  /* ---- banner pictures: names must match the "Menu Banner" list in Elijah Dui.lua ----
-     To add one: upload the image next to index.html, add a line here AND the same name in the Lua list. */
-  const BANNERS = {
-    "Default": "intro.webp",
-    "Demons":  "demons.jpg",
-    "Prodigy": "prodigy.webp"
-  };
-  let bannerSrc = "intro.webp";
-  function setBanner(name) {
-    bannerSrc = BANNERS[name] || (/^https?:\/\//.test(String(name)) ? String(name) : "intro.webp");
-    const img = $("banner-img");
-    img.onerror = () => { img.onerror = null; bannerSrc = "intro.webp"; img.src = "intro.webp"; }; // missing file → default
-    img.src = bannerSrc;
-  }
+  let bannerSrc = "tagapaslang.png";
 
   /* ---- open / close: the menu is fully removed from rendering when closed ---- */
   let closeTimer = null;
@@ -842,8 +829,6 @@
         break;
       }
 
-      case "setBanner": setBanner(d.banner); break;
-
       case "showNotification": notify(d); break;
 
       case "updateKeyboard":
@@ -969,7 +954,6 @@
       Settings: [{ label: "Menu", tabs: [
         { type: "scrollable", label: "Menu Positioning (X)", value: 1, values: ["Left", "Center", "Right"] },
         { type: "scrollable", label: "Menu Positioning (Y)", value: 1, values: ["Top", "Middle", "Bottom"] },
-        { type: "scrollable", label: "Menu Banner", value: 1, values: ["Default", "Demons", "Prodigy"] },
         { type: "divider", label: "Utils" },
         { type: "checkbox", label: "Show Keybind List", checked: true },
         { type: "checkbox", label: "Spectator List", checked: false }
@@ -1018,7 +1002,6 @@
           el.value = ((el.value - 1 + dir + el.values.length) % el.values.length) + 1;
           if (/\(X\)/.test(el.label)) handle({ action: "setMenuPosition", x: el.values[el.value - 1] });
           if (/\(Y\)/.test(el.label)) handle({ action: "setMenuPosition", y: el.values[el.value - 1] });
-          if (el.label === "Menu Banner") handle({ action: "setBanner", banner: el.values[el.value - 1] });
         } else if (el.min != null) {
           el.value = Math.max(el.min, Math.min(el.max, el.value + dir * el.step));
         }
