@@ -269,8 +269,22 @@
   .kb-h i { font-size: 18px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #090716; border-radius: 10px; box-shadow: 0 0 14px var(--glow); }
   .kb-h div { font-size: 14px; font-weight: 800; }
   .kb-h span { display: block; font-size: 10px; color: var(--text-3); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; margin-top: 1px; }
-  .kb-in { margin-top: 16px; padding: 13px 15px; background: var(--bg-2); border: 1px solid var(--line-3); border-radius: 10px; font-family: "JetBrains Mono", monospace; font-size: 15px; min-height: 48px; white-space: pre; overflow: hidden; }
-  .kb-in::after { content: ""; display: inline-block; width: 2px; height: 17px; background: var(--accent-2); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  .kb-live { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 8px var(--glow); animation: blink 1.2s steps(1) infinite; flex: 0 0 auto; }
+  .kb-in {
+    position: relative; margin-top: 16px; padding: 14px 15px; background: var(--bg-2);
+    border: 1px solid var(--line-3); border-radius: 10px;
+    font-family: "JetBrains Mono", monospace; font-size: 17px; font-weight: 800;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-br);
+    min-height: 48px; white-space: pre; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    animation: kbPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes kbPulse {
+    0%, 100% { box-shadow: inset 0 0 0 1px rgba(0,0,0,.3); border-color: var(--line-3); }
+    50% { box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), 0 0 14px rgba(0,212,255,.22); border-color: var(--accent-2); }
+  }
+  .kb-in:empty::before { content: "Press a key\2026"; color: var(--text-4); font-weight: 600; font-style: italic; text-transform: none; letter-spacing: normal; }
+  .kb-in::after { content: ""; display: inline-block; width: 2px; height: 17px; background: var(--accent-2); margin-left: 2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .kb-f { display: flex; gap: 14px; margin-top: 14px; font-size: 10px; color: var(--text-3); }
   .kb-f span { display: flex; align-items: center; gap: 5px; }
@@ -371,7 +385,7 @@
 <!-- ===================== KEYBOARD ===================== -->
 <div id="keyboard" class="hidden">
   <div class="kb">
-    <div class="kb-h"><i class="ph ph-keyboard"></i><div><span>Input</span><div id="kb-title">Input</div></div></div>
+    <div class="kb-h"><i class="ph ph-keyboard"></i><div><span>Input</span><div id="kb-title">Input</div></div><span class="kb-live"></span></div>
     <div class="kb-in" id="kb-value"></div>
     <div class="kb-f">
       <span><span class="kc">ENTER</span> Confirm</span>
