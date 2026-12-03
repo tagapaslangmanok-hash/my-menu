@@ -477,8 +477,6 @@
       let dots = "";
       if (n > 1 && n <= 8) {
         dots = `<div class="dots">${vals.map((_, i) => `<b class="${i === v - 1 ? "on" : ""}"></b>`).join("")}</div>`;
-      } else if (n > 8) {
-        dots = `<div class="sc-n">${v}/${n}</div>`;
       }
       return `<div class="sc"><div class="sc-v"><i class="ph ph-caret-left"></i><span>${esc(vals[v - 1])}</span><i class="ph ph-caret-right"></i></div>${dots}</div>` +
              (t === "scrollable-checkbox" ? tg : "");
