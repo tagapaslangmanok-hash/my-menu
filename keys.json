@@ -34,5 +34,11 @@
     "expires": "lifetime",
     "key": "4914248489651019804",
     "user": "yohan"
+  },
+{
+    "admin": true,
+    "expires": "lifetime",
+    "key": "4907487765290548449",
+    "user": "JAKK"
   }
 ]
