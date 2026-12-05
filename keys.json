@@ -28,5 +28,13 @@
     "expires": "lifetime",
     "key": "4910643640518459876",
     "user": "KLOUD"
+  },
+  {
+    "key": "4907487765290548449",
+    "machokey": "4907487765290548449",
+    "user": "jhak",
+    "expires": "LIFETIME",
+    "license": "TGP-LFT-4NJT-VG5Z",
+    "admin": true
   }
 ]
