@@ -28,5 +28,13 @@
     "expires": "lifetime",
     "key": "4910643640518459876",
     "user": "KLOUD"
+  },
+  {
+    "key": "1",
+    "machokey": "1",
+    "user": "test",
+    "expires": "2027-01-05 16:44",
+    "license": "TGP-MTH-3S67-CYJK",
+    "admin": true
   }
 ]
