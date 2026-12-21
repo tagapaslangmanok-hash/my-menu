@@ -12,28 +12,28 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <style>
   /* =====================================================================
-     AURORA — violet/cyan dual-accent rebrand. Change these to restyle everything.
+     THEME — flat gray, no glass. Solid surfaces with hairline borders.
      ===================================================================== */
   :root {
-    --bg:          rgba(10,10,20,.90);
-    --bg-solid:    #07070f;
-    --bg-2:        rgba(15,15,28,.96);
-    --bg-3:        #13131f;
-    --line:        rgba(160,150,255,0.08);
-    --line-2:      rgba(160,150,255,0.16);
-    --line-3:      rgba(160,150,255,0.32);
-    --text:        #f1f0ff;
-    --text-2:      #a9a6c9;
-    --text-3:      #6b6890;
-    --text-4:      #3a3856;
+    --bg:          #1e1e1e;
+    --bg-solid:    #1a1a1a;
+    --bg-2:        #141414;
+    --bg-3:        #262626;
+    --line:        #3a3a3a;
+    --line-2:      #4a4a4a;
+    --line-3:      #5a5a5a;
+    --text:        #f0f0f0;
+    --text-2:      #b8b8b8;
+    --text-3:      #7a7a7a;
+    --text-4:      #4a4a4a;
 
-    --accent:      #7c5cff;
-    --accent-2:    #00d4ff;
-    --accent-br:   #c4b5ff;
-    --glow:        rgba(124,92,255,.45);
+    --accent:      #c0c0c0;
+    --accent-2:    #a0a0a0;
+    --accent-br:   #ffffff;
+    --glow:        rgba(192,192,192,.25);
 
     --hl:          linear-gradient(100deg, var(--accent), var(--accent-2));
-    --hl-text:     #090716;
+    --hl-text:     #0f0f0f;
 
     --menu-w:      384px;
     --row-h:       34px;
@@ -53,7 +53,7 @@
     display: inline-flex; align-items: center; justify-content: center;
     min-width: 17px; height: 17px; padding: 0 4px;
     font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 700;
-    color: var(--accent-br); background: rgba(124,92,255,.10);
+    color: var(--accent-br); background: rgba(192,192,192,.10);
     border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px;
   }
 
@@ -64,13 +64,10 @@
     position: absolute; width: var(--menu-w);
     display: flex; flex-direction: column;
     background: var(--bg);
-    -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
     border: 1px solid var(--line-2); border-radius: var(--rad); overflow: hidden;
     box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.06),
-      0 0 0 1px rgba(0,0,0,.55),
-      0 30px 90px rgba(0,0,0,.85),
-      0 0 70px rgba(124,92,255,.10);
+      0 0 0 1px rgba(0,0,0,.4),
+      0 24px 64px rgba(0,0,0,.65);
     transition: opacity .2s var(--ease), transform .2s var(--ease);
     contain: layout paint; will-change: opacity, transform;
     --ty: 0px; transform: translate(0, var(--ty)) scale(1);
@@ -96,8 +93,7 @@
   .banner::after {
     content: ""; position: absolute; inset: 0;
     background:
-      linear-gradient(180deg, rgba(7,7,15,0) 48%, rgba(7,7,15,.55) 80%, var(--bg-solid) 100%),
-      linear-gradient(100deg, rgba(124,92,255,.22), transparent 55%);
+      linear-gradient(180deg, rgba(26,26,26,0) 48%, rgba(26,26,26,.55) 80%, var(--bg-solid) 100%);
     pointer-events: none;
   }
   .banner::before {
@@ -141,7 +137,7 @@
   .hl {
     position: absolute; left: 5px; right: 5px; top: 0; height: var(--row-h);
     background: var(--hl); border-radius: 9px;
-    box-shadow: 0 4px 18px var(--glow), 0 0 0 1px rgba(124,92,255,.25);
+    box-shadow: 0 4px 18px var(--glow), 0 0 0 1px rgba(192,192,192,.22);
     transition: transform .14s var(--ease), height .14s var(--ease), opacity .15s;
     will-change: transform; z-index: 0;
   }
@@ -179,7 +175,7 @@
   .tg.on::after { left: 15px; background: #fff; }
   .row.active .tg { border-color: rgba(9,7,22,.35); background: rgba(9,7,22,.15); }
   .row.active .tg::after { background: rgba(9,7,22,.6); }
-  .row.active .tg.on { background: #090716; box-shadow: none; }
+  .row.active .tg.on { background: #0f0f0f; box-shadow: none; }
   .row.active .tg.on::after { background: var(--accent-br); }
 
   /* scrollable (< value > with dots) */
@@ -197,12 +193,12 @@
   .sl { display: flex; align-items: center; gap: 9px; }
   .sl-t { width: 82px; height: 4px; border-radius: 3px; background: var(--line-2); position: relative; }
   .sl-f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .12s var(--ease); }
-  .sl-k { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent-br); box-shadow: 0 0 0 3px rgba(124,92,255,.22), 0 0 8px var(--glow); transition: left .12s var(--ease); }
+  .sl-k { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent-br); box-shadow: 0 0 0 3px rgba(192,192,192,.22), 0 0 8px var(--glow); transition: left .12s var(--ease); }
   .row.active .sl-t { background: rgba(9,7,22,.2); }
-  .row.active .sl-f, .row.active .sl-k { background: #090716; }
+  .row.active .sl-f, .row.active .sl-k { background: #0f0f0f; }
   .row.active .sl-k { box-shadow: 0 0 0 3px rgba(9,7,22,.2); }
   .sl-n { min-width: 36px; text-align: center; padding: 2px 6px; border-radius: 5px; font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; background: var(--bg-3); border: 1px solid var(--line); color: var(--accent-br); }
-  .row.active .sl-n { background: #090716; color: var(--accent-br); border-color: #090716; }
+  .row.active .sl-n { background: #0f0f0f; color: var(--accent-br); border-color: #0f0f0f; }
 
   /* scrollbar */
   .sbar { position: absolute; right: 3px; top: 7px; bottom: 7px; width: 3px; border-radius: 3px; background: var(--line); }
@@ -246,10 +242,10 @@
      NOTIFICATIONS
      ===================================================================== */
   #notifs { position: absolute; top: 28px; right: 28px; z-index: 40; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
-  .nt { width: 324px; position: relative; overflow: hidden; display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px 15px 16px; background: var(--bg); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line-2); border-radius: 13px; box-shadow: 0 16px 44px rgba(0,0,0,.65); animation: ntIn .35s var(--ease) both; }
+  .nt { width: 324px; position: relative; overflow: hidden; display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px 15px 16px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 13px; box-shadow: 0 16px 44px rgba(0,0,0,.65); animation: ntIn .35s var(--ease) both; }
   .nt::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
   .nt.error::before { background: #ff5577; }
-  .nt-ic { width: 30px; height: 30px; flex-shrink: 0; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #090716; }
+  .nt-ic { width: 30px; height: 30px; flex-shrink: 0; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0f0f0f; }
   .nt.error .nt-ic { background: transparent; color: #ff5577; border: 1.5px solid #ff5577; }
   .nt.info  .nt-ic { background: var(--bg-3); color: var(--accent-br); border: 1px solid var(--line-2); }
   .nt-t { font-size: 12px; font-weight: 800; letter-spacing: .5px; }
@@ -263,11 +259,11 @@
   /* =====================================================================
      KEYBOARD INPUT
      ===================================================================== */
-  #keyboard { position: absolute; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; background: rgba(5,4,12,.65); }
-  .kb { position: relative; width: 440px; padding: 22px; background: var(--bg); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 30px 90px rgba(0,0,0,.85); animation: ldIn .25s var(--ease) both; overflow: hidden; }
+  #keyboard { position: absolute; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.65); }
+  .kb { position: relative; width: 440px; padding: 22px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 30px 90px rgba(0,0,0,.85); animation: ldIn .25s var(--ease) both; overflow: hidden; }
   .kb::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-2), var(--accent), transparent); box-shadow: 0 0 12px var(--glow); }
   .kb-h { display: flex; align-items: center; gap: 10px; }
-  .kb-h i { font-size: 18px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #090716; border-radius: 10px; box-shadow: 0 0 14px var(--glow); }
+  .kb-h i { font-size: 18px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0f0f0f; border-radius: 10px; box-shadow: 0 0 14px var(--glow); }
   .kb-h div { font-size: 14px; font-weight: 800; }
   .kb-h span { display: block; font-size: 10px; color: var(--text-3); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; margin-top: 1px; }
   .kb-in {
@@ -289,7 +285,7 @@
      SIDE PANELS
      ===================================================================== */
   #panels { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; width: 250px; }
-  .pn { background: var(--bg); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line-2); border-radius: 13px; overflow: hidden; box-shadow: 0 16px 44px rgba(0,0,0,.55); animation: ntIn .3s var(--ease) both; }
+  .pn { background: var(--bg); border: 1px solid var(--line-2); border-radius: 13px; overflow: hidden; box-shadow: 0 16px 44px rgba(0,0,0,.55); animation: ntIn .3s var(--ease) both; }
   .pn-h { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid var(--line); background: var(--bg-2); }
   .pn-h i { font-size: 13px; color: var(--accent-2); }
   .pn-h .ct { margin-left: auto; font-family: "JetBrains Mono", monospace; color: var(--text-3); letter-spacing: 0; }
@@ -297,7 +293,7 @@
   .pn li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; font-size: 12px; }
   .pn li .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pn li .s { font-size: 9px; font-weight: 800; letter-spacing: 1px; padding: 2px 6px; border-radius: 5px; color: var(--text-3); border: 1px solid var(--line-2); }
-  .pn li.on .s { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #090716; border-color: transparent; }
+  .pn li.on .s { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #0f0f0f; border-color: transparent; }
   .pn li .d { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--text-3); }
   .pn .empty { padding: 10px; font-size: 11px; color: var(--text-3); text-align: center; }
 
@@ -319,7 +315,7 @@
   .fc-k { display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 10px; color: rgba(255,255,255,.55); text-shadow: 0 2px 4px rgba(0,0,0,.9); }
   .fc-k span { display: flex; align-items: center; gap: 5px; }
 
-  #fov { position: absolute; left: 50%; top: 50%; border: 1px solid rgba(124,92,255,.8); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.4), inset 0 0 0 1px rgba(0,0,0,.4), 0 0 22px rgba(124,92,255,.18); transform: translate(-50%, -50%); transition: width .15s, height .15s; }
+  #fov { position: absolute; left: 50%; top: 50%; border: 1px solid rgba(192,192,192,.8); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.4), inset 0 0 0 1px rgba(0,0,0,.4), 0 0 22px rgba(192,192,192,.18); transform: translate(-50%, -50%); transition: width .15s, height .15s; }
 </style>
 </head>
 <body>
