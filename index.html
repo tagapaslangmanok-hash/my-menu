@@ -323,7 +323,7 @@
 <!-- ===================== LOADER ===================== -->
 <div id="loader" class="hidden">
   <div class="ld">
-    <div class="ld-row"><h1>MANOK</h1><span id="ld-pct">0%</span></div>
+    <div class="ld-row"><h1>MENU</h1><span id="ld-pct">0%</span></div>
     <div class="ld-bar"><div id="ld-bar"></div></div>
     <div class="ld-status" id="ld-status">Injecting</div>
   </div>
@@ -607,7 +607,7 @@
   function renderHeader() {
     const p = arr(state.path);
     document.getElementById("menu").classList.toggle("sub", p.length > 0);
-    const crumbs = ["Manok"].concat(p.slice(0, -1));
+    const crumbs = p.slice(0, -1);
     $("path").innerHTML = crumbs.map(esc).join(`<i class="ph ph-caret-right"></i>`);
     $("title").textContent = p.length ? p[p.length - 1] : "Main Menu";
 
