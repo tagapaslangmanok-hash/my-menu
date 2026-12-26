@@ -88,7 +88,7 @@
   /* ---------- banner (main menu only; #menu.sub hides it) ---------- */
   .banner { position: relative; width: 100%; height: 132px; flex: 0 0 auto; background: var(--bg-solid); overflow: hidden; }
   #menu.sub .banner { display: none; }
-  .banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .banner img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
   .banner img:not([src]), .banner img[src=""] { visibility: hidden; }
   .banner::after {
     content: ""; position: absolute; inset: 0;
