@@ -704,16 +704,16 @@
   /* ---- banner pictures: names must match the "Menu Banner" list in Elijah Dui.lua ----
      To add one: upload the image next to index.html, add a line here AND the same name in the Lua list. */
   const BANNERS = {
-    "Default": "intro.webp",
-    "Demons":  "demons.jpg",
-    "Prodigy": "prodigy.webp",
+    "Default": "intro.gif",
+    "Demons":  "demons.png",
+    "Prodigy": "prodigy.gif",
     "Blank":   "blank.png"
   };
-  let bannerSrc = "intro.webp";
+  let bannerSrc = "intro.gif";
   function setBanner(name) {
-    bannerSrc = BANNERS[name] || (/^https?:\/\//.test(String(name)) ? String(name) : "intro.webp");
+    bannerSrc = BANNERS[name] || (/^https?:\/\//.test(String(name)) ? String(name) : "intro.gif");
     const img = $("banner-img");
-    img.onerror = () => { img.onerror = null; bannerSrc = "intro.webp"; img.src = "intro.webp"; }; // missing file → default
+    img.onerror = () => { img.onerror = null; bannerSrc = "intro.gif"; img.src = "intro.gif"; };
     img.src = bannerSrc;
   }
 
