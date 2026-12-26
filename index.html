@@ -266,16 +266,6 @@
   .pn-h .ct { margin-left: auto; min-width: 20px; padding: 1px 6px; text-align: center; border-radius: 5px; background: var(--surface-2); font-family: "JetBrains Mono", monospace; color: var(--text-2); letter-spacing: 0; }
   .pn-h .x { margin-left: 6px; width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-3); background: transparent; border: 0; font-size: 12px; }
   .pn-h .x:hover { background: var(--surface-2); color: var(--text-1); }
-  #news-panel { width: 290px; max-height: 70vh; overflow: hidden; }
-  #news-body { max-height: calc(70vh - 44px); overflow-y: auto; font-family: "JetBrains Mono", monospace; font-size: 10.5px; line-height: 1.55; padding: 8px 12px 10px; }
-  #news-body::-webkit-scrollbar { width: 4px; }
-  #news-body::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 2px; }
-  #news-body .ln { white-space: pre-wrap; word-break: break-word; }
-  #news-body .ln.minus { color: #f47174; }
-  #news-body .ln.plus  { color: #6cc070; }
-  #news-body .ln.bang  { color: #e6c547; }
-  #news-body .ln.slash { color: #9aa0a6; }
-  #news-body .ln.blank { height: 6px; }
   .pn ul { list-style: none; padding: 6px; }
   .pn li { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 7px; font-size: 12px; color: var(--text-2); }
   .pn li.on { color: var(--text); }
@@ -399,10 +389,6 @@
   <div class="pn hidden" id="specs-panel">
     <div class="pn-h"><i class="ph ph-eye"></i>Spectators<span class="ct" id="spec-count">0</span></div>
     <ul id="specs"></ul>
-  </div>
-  <div class="pn hidden" id="news-panel">
-    <div class="pn-h"><i class="ph ph-megaphone"></i>What's New<button class="x" id="news-close" title="Close">×</button></div>
-    <div id="news-body"></div>
   </div>
 </div>
 
@@ -743,14 +729,12 @@
       void m.offsetWidth;            // start the fade-in from the closed state
     }
     m.classList.remove("closed");
-    try { if (typeof maybeShowNewsOnOpen === "function") maybeShowNewsOnOpen(); } catch (_) {}
   }
   function closeMenu() {
     const m = $("menu");
     m.classList.add("closed");
     clearTimeout(closeTimer);
     closeTimer = setTimeout(() => { if (m.classList.contains("closed")) m.classList.add("gone"); }, 220);
-    try { if (typeof hideNews === "function") hideNews(false); } catch (_) {}
   }
 
   /* ===================== LOADER ===================== */
@@ -825,72 +809,6 @@
     ).join("") : `<div class="empty">Nobody is spectating you</div>`;
     panel.classList.remove("hidden");
   }
-
-  /* ===================== NEWS / CHANGELOG PANEL ===================== */
-  const NEWS_VERSION = "v27";   /* bump para muli lumabas sa users after update */
-  const NEWS_CONTENT = [
-    "- XeroShield / VynxAC / ElectronAC / FiveGuard / WaveShield / ReaperV4",
-    "",
-    "+ Noclip Bypass",
-    "+ Freecam Bypass + TP on Freecam",
-    "+ Spawn Weapon / Vehicles / Objects / Peds (No Limits)",
-    "+ Map Destroyer",
-    "+ Laser Eyes / Taze / Ragdoll Bypass",
-    "+ All Trolling + Bug Player + Car Trolls Bypass",
-    "",
-    "+ UI",
-    "+ New Full Menu",
-    "+ Risk-level icon per function (risk / low risk)",
-    "+ Keyboard & mouse interface",
-    "+ Fully customizable Theme tab",
-    "+ New notification UI",
-    "",
-    "! Fixed all detections & reworked bypasses",
-    "",
-    "[/] Menu optimization",
-    "[/] Full new bypasses",
-    "[/] Completely redesigned menu",
-    "[/] New options added",
-    "[/] Old options removed",
-  ];
-  function renderNewsBody() {
-    const body = $("news-body");
-    if (!body) return;
-    body.innerHTML = NEWS_CONTENT.map((raw) => {
-      const line = String(raw || "");
-      if (line === "") return `<div class="ln blank"></div>`;
-      const t = line.trimStart();
-      let cls = "";
-      if (t.startsWith("-"))   cls = "minus";
-      else if (t.startsWith("+")) cls = "plus";
-      else if (t.startsWith("!")) cls = "bang";
-      else if (t.startsWith("[/]")) cls = "slash";
-      return `<div class="ln ${cls}">${esc(line)}</div>`;
-    }).join("");
-  }
-  function showNews() {
-    const panel = $("news-panel");
-    if (!panel) return;
-    renderNewsBody();
-    panel.classList.remove("hidden");
-  }
-  function hideNews(persist) {
-    const panel = $("news-panel");
-    if (!panel) return;
-    panel.classList.add("hidden");
-    if (persist) {
-      try { localStorage.setItem("tgp_news_seen", NEWS_VERSION); } catch (_) {}
-    }
-  }
-  function maybeShowNewsOnOpen() {
-    let seen = "";
-    try { seen = localStorage.getItem("tgp_news_seen") || ""; } catch (_) {}
-    if (seen !== NEWS_VERSION) showNews();
-  }
-  (function wireNewsClose() {
-    const btn = document.getElementById("news-close");
-    if (btn) btn.addEventListener("click", function () { hideNews(true); });
-  })();
 
   /* ===================== FREECAM ===================== */
   function renderFreecam() {
